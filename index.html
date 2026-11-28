@@ -386,6 +386,79 @@ html[data-page="work"] body{background:var(--paper)}
 .ctsocial a:hover{color:var(--accent);border-color:var(--accent)}
 .ctsocial span{font-size:12px}
 
+/* ---- Photo slider ---- */
+.sl{position:relative;--per:6;--sg:clamp(10px,1.4vw,18px);--sw:calc((100% - (var(--per) - 1) * var(--sg)) / var(--per));margin-bottom:var(--s8)}
+.sl-track{
+  display:flex;gap:var(--sg);overflow-x:auto;overscroll-behavior-x:contain;
+  scroll-snap-type:x mandatory;scroll-behavior:smooth;
+  scrollbar-width:none;-ms-overflow-style:none;-webkit-overflow-scrolling:touch;padding-bottom:4px;
+}
+.sl-track::-webkit-scrollbar{display:none}
+.sl-track::after{content:"";flex:0 0 calc(100% - var(--sw) - var(--sg))}
+.sl-s{flex:0 0 auto;scroll-snap-align:start;margin:0;width:var(--sw)}
+.sl-s img{
+  display:block;width:100%;height:auto;aspect-ratio:16/9;object-fit:cover;
+  background:#D8CFBE;border:1px solid var(--line);filter:saturate(.94);
+}
+.sl-s figcaption{margin-top:10px;font-size:11px;line-height:1.5;color:var(--muted);max-width:none;display:-webkit-box;-webkit-line-clamp:7;-webkit-box-orient:vertical;overflow:hidden;min-height:5.2em}
+.sl-s figcaption b{display:block;font-size:8.5px;letter-spacing:.15em;text-transform:uppercase;
+  color:var(--faint);font-weight:400;margin-bottom:5px}
+.sl-bar{display:flex;align-items:center;gap:18px;margin-top:22px}
+.sl-rail{position:relative;flex:1;height:1px;background:var(--line)}
+.sl-fill{position:absolute;left:0;top:-1px;height:3px;background:var(--accent);
+  transition:left .3s var(--ease),width .3s var(--ease)}
+.sl-n{font-size:10px;letter-spacing:.16em;color:var(--faint);font-variant-numeric:tabular-nums;flex:none}
+.sl-btns{display:flex;gap:8px;flex:none}
+.sl-btns button{
+  width:40px;height:40px;border-radius:50%;border:1px solid var(--line);background:none;
+  color:var(--ink);cursor:pointer;display:grid;place-items:center;
+  transition:border-color .25s var(--ease),color .25s var(--ease);
+}
+.sl-btns button:hover:not(:disabled){border-color:var(--accent);color:var(--accent)}
+.sl-btns button:disabled{opacity:.3;cursor:default}
+.sl-btns svg{width:15px;height:15px;fill:none;stroke:currentColor;stroke-width:1.6}
+@media (max-width:1180px){.sl{--per:4}}
+@media (max-width:860px){.sl{--per:3}}
+@media (max-width:700px){.sl{--per:2}.sl-bar{gap:12px}.sl-s figcaption{font-size:11.5px;-webkit-line-clamp:5}}
+@media (max-width:460px){.sl{--per:1}.sl-s figcaption{font-size:13px;-webkit-line-clamp:none;min-height:0}}
+@media (prefers-reduced-motion:reduce){.sl-track{scroll-behavior:auto}}
+
+/* ---- Talks on video ---- */
+.vids{display:grid;grid-template-columns:repeat(auto-fit,minmax(272px,1fr));gap:clamp(22px,3vw,40px);margin:0}
+.vid{display:block;text-decoration:none;color:inherit}
+.vid-th{
+  position:relative;display:block;overflow:hidden;background:#D8CFBE;
+  border:1px solid var(--line);
+}
+.vid-th img{
+  display:block;width:100%;height:auto;aspect-ratio:16/9;object-fit:cover;
+  filter:saturate(.9);transition:transform .5s var(--ease),filter .35s var(--ease);
+}
+.vid:hover .vid-th img,.vid:focus-visible .vid-th img{transform:scale(1.03);filter:saturate(1)}
+.vid-play{
+  position:absolute;left:50%;top:50%;width:52px;height:52px;margin:-26px 0 0 -26px;
+  border-radius:50%;background:rgba(42,38,34,.78);
+  display:grid;place-items:center;
+  transition:background-color .3s var(--ease),transform .3s var(--ease);
+}
+.vid-play::after{
+  content:"";width:0;height:0;margin-left:3px;
+  border-left:15px solid var(--paper);
+  border-top:9px solid transparent;border-bottom:9px solid transparent;
+}
+.vid:hover .vid-play,.vid:focus-visible .vid-play{background:var(--accent-bright);transform:scale(1.08)}
+.vid-k{
+  display:block;margin:13px 0 6px;font-size:9.5px;letter-spacing:.17em;
+  text-transform:uppercase;color:var(--faint);
+}
+.vid-t{
+  display:block;font-size:16px;line-height:1.45;color:var(--ink);
+  text-decoration:underline;text-decoration-color:transparent;text-underline-offset:3px;
+  transition:text-decoration-color .3s var(--ease),color .3s var(--ease);
+}
+.vid:hover .vid-t,.vid:focus-visible .vid-t{color:var(--accent);text-decoration-color:var(--accent)}
+.vid:focus-visible{outline:2px solid var(--accent);outline-offset:4px}
+
 /* ---- Signal QR ---- */
 .sig{display:flex;flex-direction:column;gap:14px;margin-top:var(--s2)}
 .sig img{
@@ -669,6 +742,159 @@ body{margin:0}
   .bar nav a{font-size:11.5px;letter-spacing:.08em}
   .f-title{font-size:13.5px}
 }
+
+/* ---- Notes ---- */
+.notes{border-top:1px solid var(--line)}
+.note{
+  display:grid;grid-template-columns:minmax(0,180px) minmax(0,1fr);
+  gap:clamp(14px,3vw,52px);border-bottom:1px solid var(--line);
+  padding-block:clamp(26px,3.4vw,46px);
+}
+.note-m{font-family:var(--mono);font-size:10px;letter-spacing:.16em;text-transform:uppercase;
+  color:var(--faint);font-variant-numeric:tabular-nums}
+.note-m b{display:block;color:var(--accent);font-weight:400;margin-top:6px}
+.note-b h3{
+  font-family:var(--display);font-variation-settings:"wdth" 82;text-transform:uppercase;
+  font-size:clamp(19px,2.3vw,29px);font-weight:700;letter-spacing:.01em;line-height:1.1;margin:0 0 14px;
+}
+.note-b p{margin:0 0 13px;max-width:62ch}
+.note-b p:last-child{margin-bottom:0}
+.note-b ul{margin:0 0 13px;padding-left:18px;max-width:62ch}
+.note-b li{margin-bottom:6px}
+.note-b a{color:var(--accent);text-underline-offset:3px}
+.notes-empty{padding-block:var(--s8);color:var(--faint);font-size:14px}
+@media (max-width:760px){
+  .note{grid-template-columns:1fr;gap:10px}
+}
+
+/* ---- Open call: internship announcement ---- */
+.oc-grot{font-family:var(--display);font-variation-settings:"wdth" 100;letter-spacing:-.03em;
+  font-weight:700;line-height:1.04;text-transform:none}
+
+/* hero band */
+.oc-hero{background:#141311;color:#F2EFE6;padding-block:clamp(108px,11vw,170px) clamp(30px,4.6vw,54px)}
+.oc-rule{display:flex;justify-content:space-between;gap:var(--s3);align-items:baseline;
+  font-family:var(--mono);font-size:10px;letter-spacing:.2em;text-transform:uppercase;
+  border-bottom:1px solid rgba(242,239,230,.22);padding-bottom:12px;
+  margin-bottom:clamp(56px,9vw,140px);color:#B8B2A8}
+.oc-rule .r{color:var(--accent-bright)}
+.oc-h1{font-size:clamp(32px,7vw,82px);margin:0 0 clamp(20px,2.6vw,34px)}
+.oc-h1 span{display:block;color:#857F76}
+.oc-hero .oc-lede{max-width:48ch;font-size:clamp(14.5px,1.35vw,17.5px);line-height:1.62;
+  color:#B8B2A8;margin:0 0 clamp(34px,5vw,62px)}
+.oc-hero .oc-lede b{color:#F2EFE6;font-weight:500;display:block;margin-top:.5em}
+.oc-topics{border-top:1px solid rgba(242,239,230,.18)}
+.oc-topics div{display:grid;grid-template-columns:72px minmax(0,1fr);align-items:baseline;gap:var(--s2);
+  border-bottom:1px solid rgba(242,239,230,.18);padding-block:17px}
+.oc-topics i{font-style:normal;font-family:var(--mono);font-size:10.5px;color:var(--accent-bright)}
+.oc-topics p{margin:0;font-size:clamp(15px,1.6vw,20px);font-weight:500;color:#F2EFE6;letter-spacing:-.01em}
+.oc-foot{display:flex;justify-content:space-between;align-items:flex-end;gap:var(--s4);
+  flex-wrap:wrap;margin-top:clamp(44px,7vw,100px)}
+.oc-count{font-size:clamp(52px,7.6vw,92px);color:var(--accent-bright);line-height:.84;margin:0}
+.oc-count-l{display:block;font-family:var(--mono);font-size:10px;letter-spacing:.2em;
+  text-transform:uppercase;color:#857F76;margin-top:12px}
+.oc-foot-r{text-align:right;margin-left:auto}
+.oc-foot-r p{margin:0;font-size:clamp(14px,1.4vw,17px);font-weight:500;color:#F2EFE6}
+.oc-foot-r em{display:block;font-style:normal;color:#B8B2A8;font-weight:400}
+.oc-foot-r .cl{font-family:var(--mono);font-size:10px;letter-spacing:.2em;text-transform:uppercase;
+  color:#857F76;margin-top:14px;font-weight:400}
+
+/* body */
+.oc-h2{font-size:clamp(23px,3.5vw,41px);margin:0 0 var(--s3)}
+.oc-sub{color:var(--muted);max-width:68ch;margin:0 0 var(--s8);font-size:clamp(14.5px,1.3vw,16.5px)}
+.oc-lab{display:flex;align-items:center;gap:var(--s2);font-family:var(--mono);font-size:10px;
+  letter-spacing:.2em;text-transform:uppercase;color:var(--accent);margin:var(--s12) 0 var(--s4)}
+.oc-lab::after{content:"";flex:1;height:1px;background:var(--accent);opacity:.45}
+.oc-num{border-top:1px solid var(--line)}
+.oc-num > div{display:grid;grid-template-columns:72px minmax(0,1fr);gap:var(--s2);
+  border-bottom:1px solid var(--line);padding-block:22px}
+.oc-num i{font-style:normal;font-family:var(--mono);font-size:10.5px;color:var(--accent);padding-top:.4em}
+.oc-num h3{margin:0 0 8px;font-size:clamp(16px,1.75vw,21px)}
+.oc-num p{margin:0;color:var(--muted);max-width:74ch;font-size:15px}
+.oc-you{border-top:1px dotted var(--line)}
+.oc-you div{display:grid;grid-template-columns:48px minmax(0,1fr);gap:var(--s2);
+  border-bottom:1px dotted var(--line);padding-block:16px}
+.oc-you i{font-style:normal;color:var(--accent)}
+.oc-you p{margin:0;color:var(--muted);max-width:78ch;font-size:15px}
+.oc-you b{color:var(--ink);font-weight:700}
+.oc-cols{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(22px,3.4vw,54px);
+  margin-bottom:var(--s6)}
+.oc-cols h4{margin:0 0 10px;font-family:var(--mono);font-size:10px;letter-spacing:.2em;
+  text-transform:uppercase;color:var(--accent);font-weight:400}
+.oc-cols p{margin:0;color:var(--muted);font-size:15px}
+.oc-quote{background:#141311;color:#E4E1D8;padding:clamp(24px,3.4vw,44px);margin-top:var(--s8)}
+.oc-quote blockquote{margin:0 0 18px;font-size:clamp(18px,2.3vw,27px);color:#F2EFE6;line-height:1.32;
+  font-family:Georgia,"Iowan Old Style","Times New Roman",serif;font-style:italic}
+.oc-quote p{margin:0;color:#B8B2A8;max-width:66ch;font-size:15px}
+.oc-quote b{color:#F2EFE6;font-weight:500}
+.oc-call{border:1px solid var(--accent);background:rgba(184,62,43,.05);
+  padding:clamp(22px,3vw,34px);margin-bottom:var(--s8)}
+.oc-call h3{margin:0 0 14px;color:var(--accent);font-size:clamp(17px,1.9vw,22px)}
+.oc-call p{margin:0;color:var(--muted);max-width:76ch;font-size:15px}
+.oc-call b{color:var(--ink);font-weight:700}
+.oc-steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(22px,3.4vw,48px);
+  margin-bottom:var(--s6)}
+.oc-steps > div{border-top:2px solid var(--ink);padding-top:14px}
+.oc-steps i{font-style:normal;display:block;font-family:var(--mono);font-size:10px;
+  letter-spacing:.17em;color:var(--faint);margin-bottom:10px}
+.oc-steps h4{margin:0 0 8px;font-size:16.5px}
+.oc-steps p{margin:0;color:var(--muted);font-size:14.5px}
+.oc-det{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0 clamp(22px,3.4vw,48px)}
+.oc-det > div{border-bottom:1px solid var(--line);padding-block:16px}
+.oc-det span{display:block;font-family:var(--mono);font-size:9.5px;letter-spacing:.2em;
+  text-transform:uppercase;color:var(--faint);margin-bottom:7px}
+.oc-det p{margin:0;font-size:16.5px;font-weight:500}
+.oc-two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(24px,4vw,60px)}
+.oc-two p{margin:0;color:var(--muted);font-size:15px}
+.oc-end{margin-top:var(--s12);font-size:clamp(16px,1.85vw,22px);line-height:1.5;color:var(--ink);
+  max-width:64ch;font-family:Georgia,"Iowan Old Style","Times New Roman",serif;font-style:italic}
+.oc-q{font-family:var(--mono);font-size:10px;letter-spacing:.2em;text-transform:uppercase;
+  color:var(--faint);margin-top:var(--s6)}
+.tbd{color:var(--accent)}
+.oc-back{display:inline-block;font-family:var(--mono);font-size:10px;letter-spacing:.18em;
+  text-transform:uppercase;color:var(--faint);margin-bottom:var(--s3)}
+.oc-back:hover{color:var(--accent)}
+
+@media (max-width:820px){
+  .oc-cols,.oc-steps,.oc-det,.oc-two{grid-template-columns:1fr}
+  .oc-det > div{padding-block:13px}
+  .oc-lab{margin-top:var(--s8)}
+}
+@media (max-width:620px){
+  .oc-topics div,.oc-num > div{grid-template-columns:38px minmax(0,1fr);gap:10px}
+  .oc-you div{grid-template-columns:24px minmax(0,1fr);gap:8px}
+  .oc-foot-r{text-align:left;margin-left:0}
+  .oc-rule{margin-bottom:56px;flex-wrap:wrap;gap:8px}
+}
+
+/* hero butts straight against the sticky bar */
+#internship{margin-top:0}
+/* a hash landing must never tuck a page's first line under the sticky bar */
+.view{scroll-margin-top:240px}
+/* this page follows the poster: grotesque for prose, mono only for the small labels */
+#internship .oc-lede,#internship .oc-topics p,#internship .oc-sub,#internship .oc-num p,
+#internship .oc-you p,#internship .oc-cols p,#internship .oc-quote p,#internship .oc-call p,
+#internship .oc-steps p,#internship .oc-det p,#internship .oc-two p,#internship .oc-foot-r p,
+#internship .oc-foot-r em{
+  font-family:var(--display);font-variation-settings:"wdth" 100;letter-spacing:0;line-height:1.55
+}
+#internship .oc-lede{line-height:1.42}
+#internship .oc-topics p{line-height:1.3}
+
+#internship .oc-site{margin-top:var(--s4)}
+#internship .oc-q code{text-transform:none;letter-spacing:.06em}
+#internship .oc-site-v{margin:0 0 10px;font-size:clamp(19px,2.3vw,27px);font-weight:700;
+  letter-spacing:-.02em;font-family:var(--display);font-variation-settings:"wdth" 100;line-height:1.1}
+#internship .oc-site-v a{color:var(--ink);text-decoration:none;border-bottom:2px solid var(--accent);
+  padding-bottom:2px;transition:color .25s var(--ease)}
+#internship .oc-site-v a:hover{color:var(--accent)}
+#internship .oc-site-n{margin:0;color:var(--muted);font-size:15px;font-family:var(--display);
+  font-variation-settings:"wdth" 100;letter-spacing:0}
+#internship .oc-site-n a{color:var(--accent);text-underline-offset:3px}
+
+#internship .oc-det-n{display:block;margin-top:6px;margin-bottom:0;font-size:13px;font-weight:400;
+  color:var(--muted);font-family:var(--display);font-variation-settings:"wdth" 100;
+  letter-spacing:0;line-height:1.45;text-transform:none}
 </style>
 
 <div id="swipe" aria-hidden="true"><span class="mark"></span></div>
@@ -681,6 +907,7 @@ body{margin:0}
       <a href="#record">I&rsquo;ve been</a>
       <a href="#work">I&rsquo;ve worked</a>
       <a href="#teaching">I&rsquo;ve shared</a>
+      <a href="#notes">Notes</a>
       <a href="#contact">I&rsquo;m listening</a>
     </nav>
     <a class="pill pill--ink" href="#contact">Write to me <span class="arrow">&#8599;</span></a>
@@ -867,113 +1094,125 @@ body{margin:0}
   <div class="wrap">
     <div class="shead" data-in><h2>Research and investigations</h2></div>
     <div class="files" data-in>
-      <a class="file has-img" href="https://activaterights.org/key-insights-from-the-activate-rights-election-monitoring-situation-room/" target="_blank" rel="noopener noreferrer" style="--rot:-2.1deg;--off:0px;--d:0ms">
+<a class="file has-img" href="https://activaterights.org/key-insights-from-the-activate-rights-election-monitoring-situation-room/" target="_blank" rel="noopener noreferrer" style="--rot:-2.1deg;--off:0px;--d:0ms">
         <div class="f-img"><img src="01.jpg" alt=""></div>
         <p class="f-tag"><b>Election transparency</b><i>2026</i></p>
         <h3 class="f-title">Faith, fear and falsehoods: mapping communal misinformation and hate in Bangladesh's 2026 election</h3>
         <p class="f-no">&mdash; 01 &mdash;<span class="f-go" aria-hidden="true">&#8599;</span></p>
       </a>
-      <a class="file has-img" href="https://activaterights.org/when-visibility-becomes-vulnerability-tfgbv-in-post-uprising-bangladesh/" target="_blank" rel="noopener noreferrer" style="--rot:1.4deg;--off:14px;--d:55ms">
+<a class="file has-img" href="https://activaterights.org/when-visibility-becomes-vulnerability-tfgbv-in-post-uprising-bangladesh/" target="_blank" rel="noopener noreferrer" style="--rot:1.4deg;--off:14px;--d:55ms">
         <div class="f-img"><img src="02.jpg" alt=""></div>
         <p class="f-tag"><b>TFGBV</b><i>2026</i></p>
         <h3 class="f-title">When visibility becomes vulnerability: TFGBV in post-uprising Bangladesh</h3>
         <p class="f-no">&mdash; 02 &mdash;<span class="f-go" aria-hidden="true">&#8599;</span></p>
       </a>
-      <a class="file has-img" href="https://thedissent.news/bn/digital-investigations/pro-bal-cyber-criminals-shared-fake-screenshots-attributed-to-siam" target="_blank" rel="noopener noreferrer" style="--rot:-1.2deg;--off:-8px;--d:110ms">
+<a class="file has-img" href="https://thedissent.news/bn/digital-investigations/pro-bal-cyber-criminals-shared-fake-screenshots-attributed-to-siam" target="_blank" rel="noopener noreferrer" style="--rot:-1.2deg;--off:-8px;--d:110ms">
         <div class="f-img"><img src="03.jpg" alt=""></div>
         <p class="f-tag"><b>Coordinated inauthentic behaviour</b><i>2026</i></p>
         <h3 class="f-title">How pro-Awami League cyber operatives used browser manipulation to frame a student over obscene posts targeting Bangladesh PM&rsquo;s daughter &mdash; leading to his arrest</h3>
         <p class="f-no">&mdash; 03 &mdash;<span class="f-go" aria-hidden="true">&#8599;</span></p>
       </a>
-      <a class="file has-img" href="https://thedissent.news/bn/digital-investigations/fake-copyright-claims-how-meta-is-undermining-press-freedom-and-free-expression" target="_blank" rel="noopener noreferrer" style="--rot:2.3deg;--off:10px;--d:165ms">
+<a class="file has-img" href="https://thedissent.news/bn/digital-investigations/fake-copyright-claims-how-meta-is-undermining-press-freedom-and-free-expression" target="_blank" rel="noopener noreferrer" style="--rot:2.3deg;--off:10px;--d:165ms">
         <div class="f-img"><img src="04.jpg" alt=""></div>
         <p class="f-tag"><b>Coordinated inauthentic behaviour</b><i>2026</i></p>
         <h3 class="f-title">Fake copyright claims: how Meta is undermining press freedom and free expression</h3>
         <p class="f-no">&mdash; 04 &mdash;<span class="f-go" aria-hidden="true">&#8599;</span></p>
       </a>
-      <a class="file has-img" href="https://thedissent.news/bn/digital-investigations/paid-anonymous-facebook-campaign-targets-army-officers-trial" target="_blank" rel="noopener noreferrer" style="--rot:1.8deg;--off:-12px;--d:220ms">
+<a class="file has-img" href="https://thedissent.news/bn/digital-investigations/paid-anonymous-facebook-campaign-targets-army-officers-trial" target="_blank" rel="noopener noreferrer" style="--rot:1.8deg;--off:-12px;--d:220ms">
         <div class="f-img"><img src="05.jpg" alt=""></div>
         <p class="f-tag"><b>Coordinated inauthentic behaviour</b><i>2025</i></p>
         <h3 class="f-title">Paid anonymous Facebook campaign targets army officers' trial</h3>
         <p class="f-no">&mdash; 05 &mdash;<span class="f-go" aria-hidden="true">&#8599;</span></p>
       </a>
-      <a class="file has-img" href="https://thedissent.news/bn/current-affairs/dubious-website-publishes-statement-backing-pro-awami-league-du-teachers" target="_blank" rel="noopener noreferrer" style="--rot:-2.6deg;--off:6px;--d:275ms">
+<a class="file has-img" href="https://thedissent.news/bn/current-affairs/dubious-website-publishes-statement-backing-pro-awami-league-du-teachers" target="_blank" rel="noopener noreferrer" style="--rot:-2.6deg;--off:6px;--d:275ms">
         <div class="f-img"><img src="06.jpg" alt=""></div>
         <p class="f-tag"><b>DIMI</b><i>2025</i></p>
         <h3 class="f-title">Dubious website publishes statement backing pro-Awami League DU teachers</h3>
         <p class="f-no">&mdash; 06 &mdash;<span class="f-go" aria-hidden="true">&#8599;</span></p>
       </a>
-      <a class="file has-img" href="https://en.dismislab.com/how-ipd-lets-ghost-authors-publish-almost-anything-on-bangladesh-even-propaganda-without-checks/" target="_blank" rel="noopener noreferrer" style="--rot:0.9deg;--off:16px;--d:330ms">
+<a class="file has-img" href="https://en.dismislab.com/how-ipd-lets-ghost-authors-publish-almost-anything-on-bangladesh-even-propaganda-without-checks/" target="_blank" rel="noopener noreferrer" style="--rot:0.9deg;--off:16px;--d:330ms">
         <div class="f-img"><img src="07.jpg" alt=""></div>
         <p class="f-tag"><b>FIMI</b><i>2025</i></p>
         <h3 class="f-title">How IPD lets ghost authors publish almost anything on Bangladesh — even propaganda, without checks</h3>
         <p class="f-no">&mdash; 07 &mdash;<span class="f-go" aria-hidden="true">&#8599;</span></p>
       </a>
-      <a class="file has-img" href="https://thedissent.news/bn/current-affairs/group-accused-of-pro-awami-league-pro-india-disinformation-returns-as-human-rights-body" target="_blank" rel="noopener noreferrer" style="--rot:-1.6deg;--off:-6px;--d:385ms">
+<a class="file has-img" href="https://thedissent.news/bn/current-affairs/group-accused-of-pro-awami-league-pro-india-disinformation-returns-as-human-rights-body" target="_blank" rel="noopener noreferrer" style="--rot:-1.6deg;--off:-6px;--d:385ms">
         <div class="f-img"><img src="08.jpg" alt=""></div>
         <p class="f-tag"><b>Influence operation</b><i>2025</i></p>
         <h3 class="f-title">Group accused of pro-Awami League, pro-India disinformation returns as &lsquo;human rights body&rsquo;</h3>
         <p class="f-no">&mdash; 08 &mdash;<span class="f-go" aria-hidden="true">&#8599;</span></p>
       </a>
-      <a class="file has-img" href="https://www.youtube.com/watch?v=UIIgCp0lLd8&amp;t=446s" target="_blank" rel="noopener noreferrer" style="--rot:2.0deg;--off:4px;--d:440ms">
+<a class="file has-img" href="https://www.youtube.com/watch?v=UIIgCp0lLd8&amp;t=446s" target="_blank" rel="noopener noreferrer" style="--rot:2.0deg;--off:4px;--d:440ms">
         <div class="f-img"><img src="09.jpg" alt=""></div>
         <p class="f-tag"><b>Investigation</b><i>2025</i></p>
         <h3 class="f-title">Claws of the plainclothes</h3>
         <p class="f-no">&mdash; 09 &mdash;<span class="f-go" aria-hidden="true">&#8599;</span></p>
       </a>
-      <a class="file has-img" href="https://en.dismislab.com/a-coordinated-political-bot-network-on-facebook-exposed/" target="_blank" rel="noopener noreferrer" style="--rot:-0.8deg;--off:-14px;--d:495ms">
+<a class="file has-img" href="https://en.dismislab.com/a-coordinated-political-bot-network-on-facebook-exposed/" target="_blank" rel="noopener noreferrer" style="--rot:-0.8deg;--off:-14px;--d:495ms">
         <div class="f-img"><img src="10.jpg" alt=""></div>
         <p class="f-tag"><b>Coordinated inauthentic behaviour</b><i>2024</i></p>
         <h3 class="f-title">A coordinated political bot network on Facebook exposed</h3>
         <p class="f-no">&mdash; 10 &mdash;<span class="f-go" aria-hidden="true">&#8599;</span></p>
       </a>
-      <a class="file has-img" href="https://en.dismislab.com/the-optimax-scam-an-intricate-web-of-international-health-product-fraud/" target="_blank" rel="noopener noreferrer" style="--rot:1.5deg;--off:12px;--d:550ms">
+<a class="file has-img" href="https://en.dismislab.com/the-optimax-scam-an-intricate-web-of-international-health-product-fraud/" target="_blank" rel="noopener noreferrer" style="--rot:1.5deg;--off:12px;--d:550ms">
         <div class="f-img"><img src="11.jpg" alt=""></div>
         <p class="f-tag"><b>Digital scam</b><i>2024</i></p>
         <h3 class="f-title">The Optimax scam: an intricate web of international health product fraud</h3>
         <p class="f-no">&mdash; 11 &mdash;<span class="f-go" aria-hidden="true">&#8599;</span></p>
       </a>
-      <a class="file has-img" href="https://en.dismislab.com/bangladesh-government-websites-riddled-with-thousands-of-betting-pages/" target="_blank" rel="noopener noreferrer" style="--rot:-2.2deg;--off:-4px;--d:605ms">
+<a class="file has-img" href="https://en.dismislab.com/bangladesh-government-websites-riddled-with-thousands-of-betting-pages/" target="_blank" rel="noopener noreferrer" style="--rot:-2.2deg;--off:-4px;--d:605ms">
         <div class="f-img"><img src="12.jpg" alt=""></div>
         <p class="f-tag"><b>Digital scam</b><i>2024</i></p>
         <h3 class="f-title">Bangladesh government websites riddled with thousands of betting pages</h3>
         <p class="f-no">&mdash; 12 &mdash;<span class="f-go" aria-hidden="true">&#8599;</span></p>
       </a>
-      <a class="file has-img" href="https://en.dismislab.com/thousands-of-gambling-ads-target-bangladeshi-audience-on-facebook-violating-rules/" target="_blank" rel="noopener noreferrer" style="--rot:1.1deg;--off:8px;--d:660ms">
+<a class="file has-img" href="https://en.dismislab.com/thousands-of-gambling-ads-target-bangladeshi-audience-on-facebook-violating-rules/" target="_blank" rel="noopener noreferrer" style="--rot:1.1deg;--off:8px;--d:660ms">
         <div class="f-img"><img src="13.jpg" alt=""></div>
         <p class="f-tag"><b>Digital scam</b><i>2024</i></p>
         <h3 class="f-title">Thousands of gambling ads target Bangladeshi audiences on Meta platforms, violating rules</h3>
         <p class="f-no">&mdash; 13 &mdash;<span class="f-go" aria-hidden="true">&#8599;</span></p>
       </a>
-      <a class="file has-img" href="https://en.dismislab.com/how-disinformation-played-during-the-bangladesh-national-election/" target="_blank" rel="noopener noreferrer" style="--rot:-1.9deg;--off:-10px;--d:715ms">
+<a class="file has-img" href="https://en.dismislab.com/how-disinformation-played-during-the-bangladesh-national-election/" target="_blank" rel="noopener noreferrer" style="--rot:-1.9deg;--off:-10px;--d:715ms">
         <div class="f-img"><img src="14.jpg" alt=""></div>
         <p class="f-tag"><b>Election transparency</b><i>2024</i></p>
         <h3 class="f-title">How disinformation played during the Bangladesh national election</h3>
         <p class="f-no">&mdash; 14 &mdash;<span class="f-go" aria-hidden="true">&#8599;</span></p>
       </a>
-      <a class="file has-img" href="https://en.dismislab.com/facebook-hacking-malware/" target="_blank" rel="noopener noreferrer" style="--rot:2.4deg;--off:2px;--d:770ms">
+      <article class="file has-img" style="--rot:2.4deg;--off:2px;--d:770ms">
+        <div class="f-img"><img src="19.jpg" alt=""></div>
+        <p class="f-tag"><b>Crisis Response Journal</b><i>2024 &middot; Not public</i></p>
+        <h3 class="f-title">Cross-border disinformation</h3>
+        <p class="f-no">&mdash; 15 &mdash;</p>
+      </article>
+<a class="file has-img" href="https://en.dismislab.com/facebook-hacking-malware/" target="_blank" rel="noopener noreferrer" style="--rot:-1.3deg;--off:10px;--d:825ms">
         <div class="f-img"><img src="15.jpg" alt=""></div>
         <p class="f-tag"><b>Coordinated inauthentic behaviour</b><i>2023</i></p>
         <h3 class="f-title">The ad manager scam: how hackers steal information, money and pages on Facebook</h3>
-        <p class="f-no">&mdash; 15 &mdash;<span class="f-go" aria-hidden="true">&#8599;</span></p>
+        <p class="f-no">&mdash; 16 &mdash;<span class="f-go" aria-hidden="true">&#8599;</span></p>
       </a>
-      <a class="file has-img" href="https://en.dismislab.com/dv-clickbait-business/" target="_blank" rel="noopener noreferrer" style="--rot:-1.3deg;--off:10px;--d:825ms">
+      <article class="file has-img" style="--rot:1.7deg;--off:-16px;--d:880ms">
+        <div class="f-img"><img src="20.jpg" alt=""></div>
+        <p class="f-tag"><b>Crisis Response Journal</b><i>2023 &middot; Not public</i></p>
+        <h3 class="f-title">Artificial intelligence and disinformation</h3>
+        <p class="f-no">&mdash; 17 &mdash;</p>
+      </article>
+<a class="file has-img" href="https://en.dismislab.com/dv-clickbait-business/" target="_blank" rel="noopener noreferrer" style="--rot:-2.0deg;--off:6px;--d:935ms">
         <div class="f-img"><img src="16.jpg" alt=""></div>
         <p class="f-tag"><b>Digital scam</b><i>2022</i></p>
         <h3 class="f-title">Scammers exploit US DV lottery hopes for Bangladeshis through job sites, groups and pages</h3>
-        <p class="f-no">&mdash; 16 &mdash;<span class="f-go" aria-hidden="true">&#8599;</span></p>
+        <p class="f-no">&mdash; 18 &mdash;<span class="f-go" aria-hidden="true">&#8599;</span></p>
       </a>
-      <a class="file has-img" href="https://en.dismislab.com/pakistan-flood-relief-news-factcheck/" target="_blank" rel="noopener noreferrer" style="--rot:1.7deg;--off:-16px;--d:880ms">
+<a class="file has-img" href="https://en.dismislab.com/pakistan-flood-relief-news-factcheck/" target="_blank" rel="noopener noreferrer" style="--rot:1.2deg;--off:-6px;--d:990ms">
         <div class="f-img"><img src="17.jpg" alt=""></div>
         <p class="f-tag"><b>FIMI</b><i>2022</i></p>
         <h3 class="f-title">Pakistan rejecting aid from Bangladesh: the journey of a false story across South Asia</h3>
-        <p class="f-no">&mdash; 17 &mdash;<span class="f-go" aria-hidden="true">&#8599;</span></p>
+        <p class="f-no">&mdash; 19 &mdash;<span class="f-go" aria-hidden="true">&#8599;</span></p>
       </a>
-      <a class="file has-img" href="https://www.boombd.com/fact-file/media-watch-report-on-the-news-regarding-the-death-of-a-girl-in-gulshan-12938" target="_blank" rel="noopener noreferrer" style="--rot:-2.0deg;--off:6px;--d:935ms">
+<a class="file has-img" href="https://www.boombd.com/fact-file/media-watch-report-on-the-news-regarding-the-death-of-a-girl-in-gulshan-12938" target="_blank" rel="noopener noreferrer" style="--rot:-1.5deg;--off:12px;--d:1045ms">
         <div class="f-img"><img src="18.jpg" alt=""></div>
         <p class="f-tag"><b>Media watch</b><i>2021</i></p>
         <h3 class="f-title">How the media covered the death of a young woman in Gulshan</h3>
-        <p class="f-no">&mdash; 18 &mdash;<span class="f-go" aria-hidden="true">&#8599;</span></p>
+        <p class="f-no">&mdash; 20 &mdash;<span class="f-go" aria-hidden="true">&#8599;</span></p>
       </a>
     </div>
       <nav class="pager-foot" aria-label="Pages">
@@ -991,8 +1230,133 @@ body{margin:0}
     <ul class="rs-key" id="rsKey" data-in></ul>
     <div class="rs-grid" id="rsNames" data-in></div>
 
+    <div class="subhead" data-in><span class="n">&mdash;</span><h3>In the room</h3></div>
+    <div class="sl" data-in>
+      <div class="sl-track" id="slTrack" tabindex="0" aria-label="Photographs from training sessions and panels">
+        <figure class="sl-s"><img src="s10.jpg" alt="" loading="lazy" width="1200" height="675">
+          <figcaption><b>2025</b>Presenting the dimensions of influence operations in post-uprising Bangladesh, at the Asian Fact-Checkers Network Conference, Nanyang Technological University.</figcaption></figure>
+        <figure class="sl-s"><img src="s8.jpg" alt="" loading="lazy" width="1200" height="675">
+          <figcaption><b>2025</b>On AI and human rights, at a UNDP and National Human Rights Commission programme.</figcaption></figure>
+        <figure class="sl-s"><img src="s7.jpg" alt="" loading="lazy" width="1200" height="675">
+          <figcaption><b>2025</b>Co-trainer at a DW Akademie session at the National Institute of Mass Communication.</figcaption></figure>
+        <figure class="sl-s"><img src="s5.jpg" alt="" loading="lazy" width="1200" height="675">
+          <figcaption><b>2025</b>Training 30 DW Akademie fellows in a two-day online fact-checking workshop.</figcaption></figure>
+        <figure class="sl-s"><img src="s4.jpg" alt="" loading="lazy" width="1200" height="675">
+          <figcaption>Speaking on monetised disinformation and platform accountability at Chiang Mai University.</figcaption></figure>
+        <figure class="sl-s"><img src="s11.jpg" alt="" loading="lazy" width="1200" height="675">
+          <figcaption><b>2025</b>Showing our investigations at DRAPAC in Malaysia.</figcaption></figure>
+        <figure class="sl-s"><img src="s9.jpg" alt="" loading="lazy" width="1200" height="675">
+          <figcaption><b>2025</b>Hosting a session at the Archive and Resist Conclave, BRAC University, organised by Activate Rights.</figcaption></figure>
+        <figure class="sl-s"><img src="s12.jpg" alt="" loading="lazy" width="1200" height="675">
+          <figcaption><b>2024</b>A two-day session with government public relations officers from all 64 districts.</figcaption></figure>
+        <figure class="sl-s"><img src="s2.jpg" alt="" loading="lazy" width="1200" height="675">
+          <figcaption><b>2025</b>Guests at the inauguration ceremony of the Bangladesh Protest Archive.</figcaption></figure>
+        <figure class="sl-s"><img src="s13.jpg" alt="" loading="lazy" width="1200" height="675">
+          <figcaption><b>2024</b>Receiving a gift after a talk on current TFGBV trends at Peace Caf&eacute;, BRAC University, on Women&rsquo;s Day.</figcaption></figure>
+        <figure class="sl-s"><img src="s1.jpg" alt="" loading="lazy" width="1200" height="675">
+          <figcaption><b>2023</b>With the Centre for Governance Studies.</figcaption></figure>
+        <figure class="sl-s"><img src="s6.jpg" alt="" loading="lazy" width="1200" height="675">
+          <figcaption><b>2023</b>A session with journalism students at Jahangirnagar University.</figcaption></figure>
+        <figure class="sl-s"><img src="s3.jpg" alt="" loading="lazy" width="1200" height="675">
+          <figcaption><b>2022</b>At the discussion meeting of the University of Liberal Arts on Fact-checking Day.</figcaption></figure>
+      </div>
+      <div class="sl-bar">
+        <span class="sl-n" id="slCount">01 / 13</span>
+        <span class="sl-rail"><span class="sl-fill" id="slFill"></span></span>
+        <span class="sl-btns">
+          <button type="button" id="slPrev" aria-label="Previous photograph"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button>
+          <button type="button" id="slNext" aria-label="Next photograph"><svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></button>
+        </span>
+      </div>
+    </div>
+
+    <div class="subhead" data-in><span class="n">&mdash;</span><h3>On air</h3></div>
+    <div class="vids" data-in>
+      <a class="vid" href="https://www.youtube.com/watch?v=s0kFfZGTcGw" target="_blank" rel="noopener noreferrer">
+        <span class="vid-th">
+          <img src="https://img.youtube.com/vi/s0kFfZGTcGw/hqdefault.jpg" alt="" loading="lazy" width="480" height="270">
+          <span class="vid-play" aria-hidden="true"></span>
+        </span>
+        <span class="vid-k">Talk show &middot; Channel i &middot; 2023</span>
+        <span class="vid-t">Attended talkshow on disinformation and the role of media</span>
+      </a>
+      <a class="vid" href="https://www.youtube.com/watch?v=gsvtUr78tpU" target="_blank" rel="noopener noreferrer">
+        <span class="vid-th">
+          <img src="https://img.youtube.com/vi/gsvtUr78tpU/hqdefault.jpg" alt="" loading="lazy" width="480" height="270">
+          <span class="vid-play" aria-hidden="true"></span>
+        </span>
+        <span class="vid-k">Talk show &middot; YouTube</span>
+        <span class="vid-t">Attended talkshow on political disinformation in Bangladesh</span>
+      </a>
+      <a class="vid" href="https://www.youtube.com/watch?v=vTH5gg6doYQ" target="_blank" rel="noopener noreferrer">
+        <span class="vid-th">
+          <img src="https://img.youtube.com/vi/vTH5gg6doYQ/hqdefault.jpg" alt="" loading="lazy" width="480" height="270">
+          <span class="vid-play" aria-hidden="true"></span>
+        </span>
+        <span class="vid-k">Podcast &middot; The Daily Star &middot; 2023</span>
+        <span class="vid-t">Guest on the Fake News Debunk podcast</span>
+      </a>
+    </div>
+
       <nav class="pager-foot" aria-label="Pages">
         <a class="pf" href="#work"><span class="k">Previous</span><span class="v">I&rsquo;ve worked</span></a>
+        <a class="pf pf--next" href="#notes"><span class="k">Next</span><span class="v">Notes &#8599;</span></a>
+      </nav>
+
+  </div>
+</section>
+
+
+
+<section class="view" id="notes" data-name="Notes">
+  <div class="wrap">
+    <div class="shead" data-in><h2>Notes</h2></div>
+    <p class="t-lede" data-in>Writing, short observations and announcements. Newest first.</p>
+
+    <div class="notes" id="notesList" data-in>
+
+      <!-- ===================================================================
+           TO ADD A NOTE: copy the block between the two ==== lines below,
+           paste it directly UNDER this comment (newest first), and edit the
+           four bits marked CHANGE. Delete the <p class="notes-empty"> line
+           once you have at least one real note.
+
+           ====================================================================
+           <article class="note">
+             <p class="note-m">29 Nov 2026<b>Announcement</b></p>
+             <div class="note-b">
+               <h3>Headline of the note</h3>
+               <p>First paragraph. Write as many &lt;p&gt;...&lt;/p&gt; paragraphs as you like.</p>
+               <p>A link looks like this: <a href="https://example.com" target="_blank" rel="noopener noreferrer">link text</a>.</p>
+               <ul>
+                 <li>A bullet, if you want one</li>
+                 <li>Another bullet</li>
+               </ul>
+             </div>
+           </article>
+           ====================================================================
+
+           CHANGE 1 - the date:  29 Nov 2026
+           CHANGE 2 - the label:  Announcement  (or: Note / Writing / Update / Talk)
+           CHANGE 3 - the headline inside <h3>
+           CHANGE 4 - the paragraphs and bullets inside <div class="note-b">
+
+           Drop the <ul>...</ul> block entirely if the note has no bullets.
+           =================================================================== -->
+
+      <article class="note">
+        <p class="note-m">29 Nov 2026<b>Announcement</b></p>
+        <div class="note-b">
+          <h3>Open call: two research internships</h3>
+          <p>I am taking on two interns to work on technology-facilitated gender-based violence, influence operations and digital scams &mdash; three problems that turn out to share the same infrastructure, the same incentives and often the same actors.</p>
+          <p>Open to any department. Law, statistics and CSE fit especially well. Honours completed is the only hard requirement on paper.</p>
+          <p><a href="#internship">Read the full call &#8599;</a></p>
+        </div>
+      </article>
+    </div>
+
+      <nav class="pager-foot" aria-label="Pages">
+        <a class="pf" href="#teaching"><span class="k">Previous</span><span class="v">I&rsquo;ve shared</span></a>
         <a class="pf pf--next" href="#contact"><span class="k">Next</span><span class="v">I&rsquo;m listening &#8599;</span></a>
       </nav>
 
@@ -1000,6 +1364,112 @@ body{margin:0}
 </section>
 
 
+
+<section class="view" id="internship" data-name="Open call" data-nav="notes">
+
+  <div class="oc-hero">
+    <div class="wrap">
+      <p class="oc-rule"><span>Open call &middot; Research internship</span><span class="r">January 2027</span></p>
+      <h1 class="oc-grot oc-h1" data-in>Your degree is finished.<span>Your education isn&rsquo;t.</span></h1>
+      <p class="oc-lede" data-in>Two internships researching how technology is used to harm people &mdash; and what can actually be done about it. <b>For graduates who think the last four years were the warm-up.</b></p>
+      <div class="oc-topics" data-in>
+        <div><i>01</i><p>Technology-facilitated gender-based violence</p></div>
+        <div><i>02</i><p>Influence operations</p></div>
+        <div><i>03</i><p>Digital scams</p></div>
+      </div>
+      <div class="oc-foot" data-in>
+        <div>
+          <p class="oc-grot oc-count">02</p>
+          <span class="oc-count-l">Positions open</span>
+        </div>
+        <div class="oc-foot-r">
+          <p>Law &middot; Statistics &middot; CSE</p>
+          <em>&mdash; or any department, if you can convince me</em>
+          <p class="cl">Applications close <span class="r" style="color:var(--accent-bright)">15 December 2026</span></p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="wrap">
+
+    <a class="oc-back" href="#notes">&#8592; &nbsp;Back to Notes</a>
+
+    <p class="oc-lab">This might be you</p>
+    <div class="oc-you" data-in>
+      <div><i>&rarr;</i><p><b>You&rsquo;re fluent in the internet.</b> You know the political memes before they trend, and you can tell when something is organic and when it is being pushed.</p></div>
+      <div><i>&rarr;</i><p><b>Technology and society interests you more than your syllabus did.</b> The questions that kept you up were never on the exam.</p></div>
+      <div><i>&rarr;</i><p><b>You think government service is a fine job &mdash; just not for you.</b> You respect it. You want something else.</p></div>
+      <div><i>&rarr;</i><p><b>You&rsquo;d pick your laptop over your phone, every time.</b> You like tools, and you like making them work.</p></div>
+      <div><i>&rarr;</i><p><b>You think graduation was the warm-up.</b> Books gave you the vocabulary; now you want to learn how the world actually works.</p></div>
+    </div>
+
+    <p class="oc-lab">What we&rsquo;ll do together</p>
+    <div class="oc-num" data-in>
+      <div><i>01</i><div>
+        <h3 class="oc-grot">Research that is both academic and action-oriented</h3>
+        <p>Work that meets scholarly standards <em>and</em> is useful to people doing something about the problem &mdash; and you&rsquo;ll be in it from framing the question to writing it up.</p>
+      </div></div>
+      <div><i>02</i><div>
+        <h3 class="oc-grot">Advocacy that goes somewhere</h3>
+        <p>Research that sits in a drawer helps nobody. We&rsquo;ll take findings to the people and institutions who can act on them.</p>
+      </div></div>
+      <div><i>03</i><div>
+        <h3 class="oc-grot">A global network</h3>
+        <p>Introductions to people working at the technology&ndash;society intersection internationally: researchers, journalists, civil society, platform people. These relationships shape a career, and they are almost impossible to build from a classroom.</p>
+      </div></div>
+      <div><i>04</i><div>
+        <h3 class="oc-grot">Visible, credible work with your name on it</h3>
+        <p>Published, attributable, linkable &mdash; things you can point to in an application, an interview, or a conversation three years from now.</p>
+      </div></div>
+    </div>
+
+    <div class="oc-quote" data-in>
+      <blockquote>&ldquo;This man knows nothing. I could teach him better.&rdquo;</blockquote>
+      <p>If that&rsquo;s what you thought when you read about me &mdash; <b>say so in your application.</b> It isn&rsquo;t a disqualifier here. I would rather work with someone who argues with me.</p>
+    </div>
+
+    <p class="oc-lab">How to apply</p>
+    <div class="oc-call" data-in>
+      <h3 class="oc-grot">Do this before you apply</h3>
+      <p><b>Finish the AFP digital verification course.</b> <a class="tbd" href="https://digitalcourses.afp.com/collections/courses" target="_blank" rel="noopener noreferrer">digitalcourses.afp.com</a> &mdash; it&rsquo;s free, it&rsquo;s online, and it teaches the baseline skills we&rsquo;ll use constantly. Finishing it before you apply tells me two things: that you can start something without being supervised, and that you&rsquo;re interested rather than merely available. <b>Attach the certificate.</b></p>
+    </div>
+
+    <div class="oc-steps" data-in>
+      <div><i>01</i><h4 class="oc-grot">Your CV</h4><p>One or two pages. No design required.</p></div>
+      <div><i>02</i><h4 class="oc-grot">Your AFP certificate</h4><p>The completion certificate from the verification course.</p></div>
+      <div><i>03</i><h4 class="oc-grot">300 words, no more</h4><p>Not a cover letter. Tell me about one digital harm you&rsquo;ve seen yourself &mdash; on your own feed, in your community, to someone you know. What did you see, and what question did it leave you with?</p></div>
+    </div>
+
+    <p class="oc-sub" data-in>No templates, no formal salutations, no telling me you&rsquo;re a hardworking team player. Write like a person. Send everything to <code class="tbd" data-a="bWluaGFqYW1hbkBwcm90b24ubWU=" data-link><noscript>minhajaman (at) proton (dot) me</noscript></code> by <b style="color:var(--ink);font-weight:700">15 December 2026</b>.</p>
+
+    <p class="oc-lab">The details</p>
+    <div class="oc-det" data-in>
+      <div><span>Positions</span><p>Two</p></div>
+      <div><span>Duration</span><p>6 months<span class="oc-det-n">With a certificate of internship from Activate Rights</span></p></div>
+      <div><span>Commitment</span><p>25 hrs / week<span class="oc-det-n">At least</span></p></div>
+      <div><span>Location</span><p>Hybrid<span class="oc-det-n">Two check-in days each week</span></p></div>
+      <div><span>Stipend</span><p class="tbd">[amount]</p></div>
+      <div><span>Starts</span><p>January 2027</p></div>
+    </div>
+
+
+    <p class="oc-lab">More about the work</p>
+    <div class="oc-site" data-in>
+      <p class="oc-site-v"><a href="https://minhajaman.com" target="_blank" rel="noopener noreferrer">minhajaman.com</a></p>
+      <p class="oc-site-n"><a href="#work">The investigations</a> &middot; <a href="#record">Where I&rsquo;ve been</a> &middot; <a href="#teaching">What I&rsquo;ve taught</a> &middot; <a href="#about">What I believe</a></p>
+    </div>
+
+    <p class="oc-end" data-in>If you&rsquo;re reading this and thinking I&rsquo;m probably not qualified &mdash; that is roughly the correct amount of humility, and it is not a reason to stay quiet. I&rsquo;m not looking for two people who have already done this. I&rsquo;m looking for two who want to learn how.</p>
+
+    <p class="oc-q" data-in>Questions? <code class="tbd" data-a="bWluaGFqYW1hbkBwcm90b24ubWU=" data-link><noscript>minhajaman (at) proton (dot) me</noscript></code> &mdash; I read everything.</p>
+
+    <nav class="pager-foot" aria-label="Pages">
+      <a class="pf" href="#notes"><span class="k">Previous</span><span class="v">Notes</span></a>
+      <a class="pf pf--next" href="#contact"><span class="k">Next</span><span class="v">I&rsquo;m listening &#8599;</span></a>
+    </nav>
+  </div>
+</section>
 
 <section class="view" id="contact" data-name="I&rsquo;m listening">
   <div class="wrap">
@@ -1056,7 +1526,7 @@ body{margin:0}
     </div>
 
       <nav class="pager-foot" aria-label="Pages">
-        <a class="pf" href="#teaching"><span class="k">Previous</span><span class="v">I&rsquo;ve shared</span></a>
+        <a class="pf" href="#notes"><span class="k">Previous</span><span class="v">Notes</span></a>
         <a class="pf pf--next" href="#top"><span class="k">Next</span><span class="v">Hello &#8599;</span></a>
       </nav>
 
@@ -1119,8 +1589,10 @@ body{margin:0}
   function paint(id){
     document.documentElement.setAttribute('data-page', id);
     views.forEach(function(v){ v.classList.toggle('on', v.id === id); });
+    var vEl = document.getElementById(id);
+    var navId = (vEl && vEl.getAttribute('data-nav')) || id;
     navAs.forEach(function(a){
-      a.classList.toggle('on', a.getAttribute('href') === '#' + id);
+      a.classList.toggle('on', a.getAttribute('href') === '#' + navId);
     });
     var i = ids.indexOf(id);
     if (pager) pager.innerHTML = String(i + 1).padStart(2,'0') + ' / ' + String(ids.length).padStart(2,'0');
@@ -1388,7 +1860,13 @@ body{margin:0}
   [].forEach.call(document.querySelectorAll('code[data-a]'), function(c){
     var a;
     try { a = window.atob(c.getAttribute('data-a')); } catch(e){ return; }
-    c.textContent = a;
+    if (c.hasAttribute('data-link')){
+      var link = document.createElement('a');
+      link.href = 'mailto:' + a; link.textContent = a;
+      c.textContent = ''; c.appendChild(link);
+    } else {
+      c.textContent = a;
+    }
     c.removeAttribute('data-a');
   });
 })();
@@ -1408,6 +1886,45 @@ body{margin:0}
     sp.style.animationDelay = (i * 95) + 'ms';
     h.appendChild(sp);
   }
+})();
+
+/* ---- Photo slider ---- */
+(function(){
+  var t = document.getElementById('slTrack');
+  if (!t) return;
+  var slides = [].slice.call(t.querySelectorAll('.sl-s'));
+  var fill = document.getElementById('slFill'), count = document.getElementById('slCount'),
+      prev = document.getElementById('slPrev'), next = document.getElementById('slNext');
+  function pad(n){ return (n<10?'0':'')+n; }
+  function current(){
+    var best=0, bestD=Infinity, l=t.getBoundingClientRect().left;
+    slides.forEach(function(s,i){
+      var d=Math.abs(s.getBoundingClientRect().left-l);
+      if(d<bestD){bestD=d;best=i;}
+    });
+    return best;
+  }
+  function paint(){
+    var i=current(), n=slides.length;
+    count.textContent = pad(i+1)+' / '+pad(n);
+    fill.style.width = (100/n)+'%';
+    fill.style.left  = (100/n*i)+'%';
+    prev.disabled = t.scrollLeft <= 2;
+    next.disabled = t.scrollLeft >= t.scrollWidth - t.clientWidth - 2;
+  }
+  function go(d){
+    var i=Math.min(slides.length-1,Math.max(0,current()+d));
+    t.scrollTo({left: slides[i].offsetLeft - t.offsetLeft, behavior:'smooth'});
+  }
+  prev.addEventListener('click', function(){ go(-1); });
+  next.addEventListener('click', function(){ go(1); });
+  t.addEventListener('scroll', function(){ window.requestAnimationFrame(paint); }, {passive:true});
+  t.addEventListener('keydown', function(e){
+    if(e.key==='ArrowRight'){ e.preventDefault(); go(1); }
+    if(e.key==='ArrowLeft'){ e.preventDefault(); go(-1); }
+  });
+  window.addEventListener('resize', paint);
+  paint();
 })();
 </script>
 </html>
