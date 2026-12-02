@@ -766,135 +766,6 @@ body{margin:0}
 @media (max-width:760px){
   .note{grid-template-columns:1fr;gap:10px}
 }
-
-/* ---- Open call: internship announcement ---- */
-.oc-grot{font-family:var(--display);font-variation-settings:"wdth" 100;letter-spacing:-.03em;
-  font-weight:700;line-height:1.04;text-transform:none}
-
-/* hero band */
-.oc-hero{background:#141311;color:#F2EFE6;padding-block:clamp(108px,11vw,170px) clamp(30px,4.6vw,54px)}
-.oc-rule{display:flex;justify-content:space-between;gap:var(--s3);align-items:baseline;
-  font-family:var(--mono);font-size:10px;letter-spacing:.2em;text-transform:uppercase;
-  border-bottom:1px solid rgba(242,239,230,.22);padding-bottom:12px;
-  margin-bottom:clamp(56px,9vw,140px);color:#B8B2A8}
-.oc-rule .r{color:var(--accent-bright)}
-.oc-h1{font-size:clamp(32px,7vw,82px);margin:0 0 clamp(20px,2.6vw,34px)}
-.oc-h1 span{display:block;color:#857F76}
-.oc-hero .oc-lede{max-width:48ch;font-size:clamp(14.5px,1.35vw,17.5px);line-height:1.62;
-  color:#B8B2A8;margin:0 0 clamp(34px,5vw,62px)}
-.oc-hero .oc-lede b{color:#F2EFE6;font-weight:500;display:block;margin-top:.5em}
-.oc-topics{border-top:1px solid rgba(242,239,230,.18)}
-.oc-topics div{display:grid;grid-template-columns:72px minmax(0,1fr);align-items:baseline;gap:var(--s2);
-  border-bottom:1px solid rgba(242,239,230,.18);padding-block:17px}
-.oc-topics i{font-style:normal;font-family:var(--mono);font-size:10.5px;color:var(--accent-bright)}
-.oc-topics p{margin:0;font-size:clamp(15px,1.6vw,20px);font-weight:500;color:#F2EFE6;letter-spacing:-.01em}
-.oc-foot{display:flex;justify-content:space-between;align-items:flex-end;gap:var(--s4);
-  flex-wrap:wrap;margin-top:clamp(44px,7vw,100px)}
-.oc-count{font-size:clamp(52px,7.6vw,92px);color:var(--accent-bright);line-height:.84;margin:0}
-.oc-count-l{display:block;font-family:var(--mono);font-size:10px;letter-spacing:.2em;
-  text-transform:uppercase;color:#857F76;margin-top:12px}
-.oc-foot-r{text-align:right;margin-left:auto}
-.oc-foot-r p{margin:0;font-size:clamp(14px,1.4vw,17px);font-weight:500;color:#F2EFE6}
-.oc-foot-r em{display:block;font-style:normal;color:#B8B2A8;font-weight:400}
-.oc-foot-r .cl{font-family:var(--mono);font-size:10px;letter-spacing:.2em;text-transform:uppercase;
-  color:#857F76;margin-top:14px;font-weight:400}
-
-/* body */
-.oc-h2{font-size:clamp(23px,3.5vw,41px);margin:0 0 var(--s3)}
-.oc-sub{color:var(--muted);max-width:68ch;margin:0 0 var(--s8);font-size:clamp(14.5px,1.3vw,16.5px)}
-.oc-lab{display:flex;align-items:center;gap:var(--s2);font-family:var(--mono);font-size:10px;
-  letter-spacing:.2em;text-transform:uppercase;color:var(--accent);margin:var(--s12) 0 var(--s4)}
-.oc-lab::after{content:"";flex:1;height:1px;background:var(--accent);opacity:.45}
-.oc-num{border-top:1px solid var(--line)}
-.oc-num > div{display:grid;grid-template-columns:72px minmax(0,1fr);gap:var(--s2);
-  border-bottom:1px solid var(--line);padding-block:22px}
-.oc-num i{font-style:normal;font-family:var(--mono);font-size:10.5px;color:var(--accent);padding-top:.4em}
-.oc-num h3{margin:0 0 8px;font-size:clamp(16px,1.75vw,21px)}
-.oc-num p{margin:0;color:var(--muted);max-width:74ch;font-size:15px}
-.oc-you{border-top:1px dotted var(--line)}
-.oc-you div{display:grid;grid-template-columns:48px minmax(0,1fr);gap:var(--s2);
-  border-bottom:1px dotted var(--line);padding-block:16px}
-.oc-you i{font-style:normal;color:var(--accent)}
-.oc-you p{margin:0;color:var(--muted);max-width:78ch;font-size:15px}
-.oc-you b{color:var(--ink);font-weight:700}
-.oc-cols{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(22px,3.4vw,54px);
-  margin-bottom:var(--s6)}
-.oc-cols h4{margin:0 0 10px;font-family:var(--mono);font-size:10px;letter-spacing:.2em;
-  text-transform:uppercase;color:var(--accent);font-weight:400}
-.oc-cols p{margin:0;color:var(--muted);font-size:15px}
-.oc-quote{background:#141311;color:#E4E1D8;padding:clamp(24px,3.4vw,44px);margin-top:var(--s8)}
-.oc-quote blockquote{margin:0 0 18px;font-size:clamp(18px,2.3vw,27px);color:#F2EFE6;line-height:1.32;
-  font-family:Georgia,"Iowan Old Style","Times New Roman",serif;font-style:italic}
-.oc-quote p{margin:0;color:#B8B2A8;max-width:66ch;font-size:15px}
-.oc-quote b{color:#F2EFE6;font-weight:500}
-.oc-call{border:1px solid var(--accent);background:rgba(184,62,43,.05);
-  padding:clamp(22px,3vw,34px);margin-bottom:var(--s8)}
-.oc-call h3{margin:0 0 14px;color:var(--accent);font-size:clamp(17px,1.9vw,22px)}
-.oc-call p{margin:0;color:var(--muted);max-width:76ch;font-size:15px}
-.oc-call b{color:var(--ink);font-weight:700}
-.oc-steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(22px,3.4vw,48px);
-  margin-bottom:var(--s6)}
-.oc-steps > div{border-top:2px solid var(--ink);padding-top:14px}
-.oc-steps i{font-style:normal;display:block;font-family:var(--mono);font-size:10px;
-  letter-spacing:.17em;color:var(--faint);margin-bottom:10px}
-.oc-steps h4{margin:0 0 8px;font-size:16.5px}
-.oc-steps p{margin:0;color:var(--muted);font-size:14.5px}
-.oc-det{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0 clamp(22px,3.4vw,48px)}
-.oc-det > div{border-bottom:1px solid var(--line);padding-block:16px}
-.oc-det span{display:block;font-family:var(--mono);font-size:9.5px;letter-spacing:.2em;
-  text-transform:uppercase;color:var(--faint);margin-bottom:7px}
-.oc-det p{margin:0;font-size:16.5px;font-weight:500}
-.oc-two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(24px,4vw,60px)}
-.oc-two p{margin:0;color:var(--muted);font-size:15px}
-.oc-end{margin-top:var(--s12);font-size:clamp(16px,1.85vw,22px);line-height:1.5;color:var(--ink);
-  max-width:64ch;font-family:Georgia,"Iowan Old Style","Times New Roman",serif;font-style:italic}
-.oc-q{font-family:var(--mono);font-size:10px;letter-spacing:.2em;text-transform:uppercase;
-  color:var(--faint);margin-top:var(--s6)}
-.tbd{color:var(--accent)}
-.oc-back{display:inline-block;font-family:var(--mono);font-size:10px;letter-spacing:.18em;
-  text-transform:uppercase;color:var(--faint);margin-bottom:var(--s3)}
-.oc-back:hover{color:var(--accent)}
-
-@media (max-width:820px){
-  .oc-cols,.oc-steps,.oc-det,.oc-two{grid-template-columns:1fr}
-  .oc-det > div{padding-block:13px}
-  .oc-lab{margin-top:var(--s8)}
-}
-@media (max-width:620px){
-  .oc-topics div,.oc-num > div{grid-template-columns:38px minmax(0,1fr);gap:10px}
-  .oc-you div{grid-template-columns:24px minmax(0,1fr);gap:8px}
-  .oc-foot-r{text-align:left;margin-left:0}
-  .oc-rule{margin-bottom:56px;flex-wrap:wrap;gap:8px}
-}
-
-/* hero butts straight against the sticky bar */
-#internship{margin-top:0}
-/* a hash landing must never tuck a page's first line under the sticky bar */
-.view{scroll-margin-top:240px}
-/* this page follows the poster: grotesque for prose, mono only for the small labels */
-#internship .oc-lede,#internship .oc-topics p,#internship .oc-sub,#internship .oc-num p,
-#internship .oc-you p,#internship .oc-cols p,#internship .oc-quote p,#internship .oc-call p,
-#internship .oc-steps p,#internship .oc-det p,#internship .oc-two p,#internship .oc-foot-r p,
-#internship .oc-foot-r em{
-  font-family:var(--display);font-variation-settings:"wdth" 100;letter-spacing:0;line-height:1.55
-}
-#internship .oc-lede{line-height:1.42}
-#internship .oc-topics p{line-height:1.3}
-
-#internship .oc-site{margin-top:var(--s4)}
-#internship .oc-q code{text-transform:none;letter-spacing:.06em}
-#internship .oc-site-v{margin:0 0 10px;font-size:clamp(19px,2.3vw,27px);font-weight:700;
-  letter-spacing:-.02em;font-family:var(--display);font-variation-settings:"wdth" 100;line-height:1.1}
-#internship .oc-site-v a{color:var(--ink);text-decoration:none;border-bottom:2px solid var(--accent);
-  padding-bottom:2px;transition:color .25s var(--ease)}
-#internship .oc-site-v a:hover{color:var(--accent)}
-#internship .oc-site-n{margin:0;color:var(--muted);font-size:15px;font-family:var(--display);
-  font-variation-settings:"wdth" 100;letter-spacing:0}
-#internship .oc-site-n a{color:var(--accent);text-underline-offset:3px}
-
-#internship .oc-det-n{display:block;margin-top:6px;margin-bottom:0;font-size:13px;font-weight:400;
-  color:var(--muted);font-family:var(--display);font-variation-settings:"wdth" 100;
-  letter-spacing:0;line-height:1.45;text-transform:none}
 </style>
 
 <div id="swipe" aria-hidden="true"><span class="mark"></span></div>
@@ -1318,41 +1189,29 @@ body{margin:0}
       <!-- ===================================================================
            TO ADD A NOTE: copy the block between the two ==== lines below,
            paste it directly UNDER this comment (newest first), and edit the
-           four bits marked CHANGE. Delete the <p class="notes-empty"> line
+           four bits marked CHANGE. Delete the empty-state line that follows
            once you have at least one real note.
 
            ====================================================================
-           <article class="note">
-             <p class="note-m">29 Nov 2026<b>Announcement</b></p>
-             <div class="note-b">
-               <h3>Headline of the note</h3>
-               <p>First paragraph. Write as many &lt;p&gt;...&lt;/p&gt; paragraphs as you like.</p>
-               <p>A link looks like this: <a href="https://example.com" target="_blank" rel="noopener noreferrer">link text</a>.</p>
-               <ul>
-                 <li>A bullet, if you want one</li>
-                 <li>Another bullet</li>
-               </ul>
-             </div>
-           </article>
+           &lt;article class="note"&gt;
+             &lt;p class="note-m"&gt;29 Nov 2026&lt;b&gt;Announcement&lt;/b&gt;&lt;/p&gt;
+             &lt;div class="note-b"&gt;
+               &lt;h3&gt;Headline of the note&lt;/h3&gt;
+               &lt;p&gt;First paragraph. Write as many &lt;p&gt;...&lt;/p&gt; paragraphs as you like.&lt;/p&gt;
+               &lt;p&gt;A link: &lt;a href="https://example.com"&gt;link text&lt;/a&gt;.&lt;/p&gt;
+               &lt;ul&gt;&lt;li&gt;A bullet, if you want one&lt;/li&gt;&lt;/ul&gt;
+             &lt;/div&gt;
+           &lt;/article&gt;
            ====================================================================
 
-           CHANGE 1 - the date:  29 Nov 2026
-           CHANGE 2 - the label:  Announcement  (or: Note / Writing / Update / Talk)
-           CHANGE 3 - the headline inside <h3>
-           CHANGE 4 - the paragraphs and bullets inside <div class="note-b">
+           CHANGE 1 - the date      CHANGE 3 - the headline
+           CHANGE 2 - the label     CHANGE 4 - the body paragraphs
+           (labels: Announcement / Note / Writing / Update / Talk)
 
-           Drop the <ul>...</ul> block entirely if the note has no bullets.
+           Drop the &lt;ul&gt; block entirely if the note has no bullets.
            =================================================================== -->
 
-      <article class="note">
-        <p class="note-m">29 Nov 2026<b>Announcement</b></p>
-        <div class="note-b">
-          <h3>Open call: two research internships</h3>
-          <p>I am taking on two interns to work on technology-facilitated gender-based violence, influence operations and digital scams &mdash; three problems that turn out to share the same infrastructure, the same incentives and often the same actors.</p>
-          <p>Open to any department. Law, statistics and CSE fit especially well. Honours completed is the only hard requirement on paper.</p>
-          <p><a href="#internship">Read the full call &#8599;</a></p>
-        </div>
-      </article>
+      <p class="notes-empty">Nothing posted yet.</p>
     </div>
 
       <nav class="pager-foot" aria-label="Pages">
@@ -1364,112 +1223,6 @@ body{margin:0}
 </section>
 
 
-
-<section class="view" id="internship" data-name="Open call" data-nav="notes">
-
-  <div class="oc-hero">
-    <div class="wrap">
-      <p class="oc-rule"><span>Open call &middot; Research internship</span><span class="r">January 2027</span></p>
-      <h1 class="oc-grot oc-h1" data-in>Your degree is finished.<span>Your education isn&rsquo;t.</span></h1>
-      <p class="oc-lede" data-in>Two internships researching how technology is used to harm people &mdash; and what can actually be done about it. <b>For graduates who think the last four years were the warm-up.</b></p>
-      <div class="oc-topics" data-in>
-        <div><i>01</i><p>Technology-facilitated gender-based violence</p></div>
-        <div><i>02</i><p>Influence operations</p></div>
-        <div><i>03</i><p>Digital scams</p></div>
-      </div>
-      <div class="oc-foot" data-in>
-        <div>
-          <p class="oc-grot oc-count">02</p>
-          <span class="oc-count-l">Positions open</span>
-        </div>
-        <div class="oc-foot-r">
-          <p>Law &middot; Statistics &middot; CSE</p>
-          <em>&mdash; or any department, if you can convince me</em>
-          <p class="cl">Applications close <span class="r" style="color:var(--accent-bright)">15 December 2026</span></p>
-        </div>
-      </div>
-    </div>
-  </div>
-
-  <div class="wrap">
-
-    <a class="oc-back" href="#notes">&#8592; &nbsp;Back to Notes</a>
-
-    <p class="oc-lab">This might be you</p>
-    <div class="oc-you" data-in>
-      <div><i>&rarr;</i><p><b>You&rsquo;re fluent in the internet.</b> You know the political memes before they trend, and you can tell when something is organic and when it is being pushed.</p></div>
-      <div><i>&rarr;</i><p><b>Technology and society interests you more than your syllabus did.</b> The questions that kept you up were never on the exam.</p></div>
-      <div><i>&rarr;</i><p><b>You think government service is a fine job &mdash; just not for you.</b> You respect it. You want something else.</p></div>
-      <div><i>&rarr;</i><p><b>You&rsquo;d pick your laptop over your phone, every time.</b> You like tools, and you like making them work.</p></div>
-      <div><i>&rarr;</i><p><b>You think graduation was the warm-up.</b> Books gave you the vocabulary; now you want to learn how the world actually works.</p></div>
-    </div>
-
-    <p class="oc-lab">What we&rsquo;ll do together</p>
-    <div class="oc-num" data-in>
-      <div><i>01</i><div>
-        <h3 class="oc-grot">Research that is both academic and action-oriented</h3>
-        <p>Work that meets scholarly standards <em>and</em> is useful to people doing something about the problem &mdash; and you&rsquo;ll be in it from framing the question to writing it up.</p>
-      </div></div>
-      <div><i>02</i><div>
-        <h3 class="oc-grot">Advocacy that goes somewhere</h3>
-        <p>Research that sits in a drawer helps nobody. We&rsquo;ll take findings to the people and institutions who can act on them.</p>
-      </div></div>
-      <div><i>03</i><div>
-        <h3 class="oc-grot">A global network</h3>
-        <p>Introductions to people working at the technology&ndash;society intersection internationally: researchers, journalists, civil society, platform people. These relationships shape a career, and they are almost impossible to build from a classroom.</p>
-      </div></div>
-      <div><i>04</i><div>
-        <h3 class="oc-grot">Visible, credible work with your name on it</h3>
-        <p>Published, attributable, linkable &mdash; things you can point to in an application, an interview, or a conversation three years from now.</p>
-      </div></div>
-    </div>
-
-    <div class="oc-quote" data-in>
-      <blockquote>&ldquo;This man knows nothing. I could teach him better.&rdquo;</blockquote>
-      <p>If that&rsquo;s what you thought when you read about me &mdash; <b>say so in your application.</b> It isn&rsquo;t a disqualifier here. I would rather work with someone who argues with me.</p>
-    </div>
-
-    <p class="oc-lab">How to apply</p>
-    <div class="oc-call" data-in>
-      <h3 class="oc-grot">Do this before you apply</h3>
-      <p><b>Finish the AFP digital verification course.</b> <a class="tbd" href="https://digitalcourses.afp.com/collections/courses" target="_blank" rel="noopener noreferrer">digitalcourses.afp.com</a> &mdash; it&rsquo;s free, it&rsquo;s online, and it teaches the baseline skills we&rsquo;ll use constantly. Finishing it before you apply tells me two things: that you can start something without being supervised, and that you&rsquo;re interested rather than merely available. <b>Attach the certificate.</b></p>
-    </div>
-
-    <div class="oc-steps" data-in>
-      <div><i>01</i><h4 class="oc-grot">Your CV</h4><p>One or two pages. No design required.</p></div>
-      <div><i>02</i><h4 class="oc-grot">Your AFP certificate</h4><p>The completion certificate from the verification course.</p></div>
-      <div><i>03</i><h4 class="oc-grot">300 words, no more</h4><p>Not a cover letter. Tell me about one digital harm you&rsquo;ve seen yourself &mdash; on your own feed, in your community, to someone you know. What did you see, and what question did it leave you with?</p></div>
-    </div>
-
-    <p class="oc-sub" data-in>No templates, no formal salutations, no telling me you&rsquo;re a hardworking team player. Write like a person. Send everything to <code class="tbd" data-a="bWluaGFqYW1hbkBwcm90b24ubWU=" data-link><noscript>minhajaman (at) proton (dot) me</noscript></code> by <b style="color:var(--ink);font-weight:700">15 December 2026</b>.</p>
-
-    <p class="oc-lab">The details</p>
-    <div class="oc-det" data-in>
-      <div><span>Positions</span><p>Two</p></div>
-      <div><span>Duration</span><p>6 months<span class="oc-det-n">With a certificate of internship from Activate Rights</span></p></div>
-      <div><span>Commitment</span><p>25 hrs / week<span class="oc-det-n">At least</span></p></div>
-      <div><span>Location</span><p>Hybrid<span class="oc-det-n">Two check-in days each week</span></p></div>
-      <div><span>Stipend</span><p class="tbd">[amount]</p></div>
-      <div><span>Starts</span><p>January 2027</p></div>
-    </div>
-
-
-    <p class="oc-lab">More about the work</p>
-    <div class="oc-site" data-in>
-      <p class="oc-site-v"><a href="https://minhajaman.com" target="_blank" rel="noopener noreferrer">minhajaman.com</a></p>
-      <p class="oc-site-n"><a href="#work">The investigations</a> &middot; <a href="#record">Where I&rsquo;ve been</a> &middot; <a href="#teaching">What I&rsquo;ve taught</a> &middot; <a href="#about">What I believe</a></p>
-    </div>
-
-    <p class="oc-end" data-in>If you&rsquo;re reading this and thinking I&rsquo;m probably not qualified &mdash; that is roughly the correct amount of humility, and it is not a reason to stay quiet. I&rsquo;m not looking for two people who have already done this. I&rsquo;m looking for two who want to learn how.</p>
-
-    <p class="oc-q" data-in>Questions? <code class="tbd" data-a="bWluaGFqYW1hbkBwcm90b24ubWU=" data-link><noscript>minhajaman (at) proton (dot) me</noscript></code> &mdash; I read everything.</p>
-
-    <nav class="pager-foot" aria-label="Pages">
-      <a class="pf" href="#notes"><span class="k">Previous</span><span class="v">Notes</span></a>
-      <a class="pf pf--next" href="#contact"><span class="k">Next</span><span class="v">I&rsquo;m listening &#8599;</span></a>
-    </nav>
-  </div>
-</section>
 
 <section class="view" id="contact" data-name="I&rsquo;m listening">
   <div class="wrap">
